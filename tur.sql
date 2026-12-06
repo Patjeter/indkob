@@ -1,4 +1,4 @@
--- v78: Næste tur i Kastrup.
+-- v78: Næste tur.
 --  1) jeres butikker (familie_indstilling 'butikker'): tilbud og turforslag kun fra dem
 --  2) seneste pris pr. vare fra kvitteringerne (pakningen I faktisk købte), så listen ikke viser et gennemsnit
 --  3) besked på telefonen, når det er værd at handle i dag (tilvalg pr. telefon: push_subs.tur)
@@ -18,12 +18,11 @@ create policy "kun familien" on public.familie_indstilling for all to authentica
   using (public.is_family()) with check (public.is_family());
 revoke all on public.familie_indstilling from anon;
 grant select, insert, update, delete on public.familie_indstilling to authenticated;
--- Besniks butikker (31/10): alle 7 kæder; Let-Køb står med, men appen henter ikke tilbud derfra
+-- Standard: de 7 kæder, appen henter tilbud fra. Adresser og mål sættes kun i databasen, aldrig her (repoet er offentligt).
 insert into public.familie_indstilling (key, value) values
   ('butikker', '["Lidl","Netto","365discount","REMA 1000","føtex","MENY","SuperBrugsen"]'::jsonb),
-  ('butik_adresser', '[{"kaede": "Lidl", "adresse": "Amager Landevej 42, Tårnby"}, {"kaede": "Lidl", "adresse": "Amager Landevej 244, Tårnby"}, {"kaede": "Netto", "adresse": "Amager Landevej 30–32, Tårnby"}, {"kaede": "Netto", "adresse": "Kastrupgård, Kastrupvej 326"}, {"kaede": "365discount", "adresse": "Kastrupvej 223, Kastrup"}, {"kaede": "365discount", "adresse": "Løjtegårdsvej, Amager Landevej 196"}, {"kaede": "REMA 1000", "adresse": "Willumsvej 2, København S"}, {"kaede": "føtex", "adresse": "Amagerbrogade 290"}, {"kaede": "SuperBrugsen", "adresse": "Amagerbrogade 266"}, {"kaede": "MENY", "adresse": "Tårnbyvej 51, Tårnby"}, {"kaede": "Let-Køb", "adresse": "Skottegården 4, Kastrup"}]'::jsonb)
+  ('butik_adresser', '[]'::jsonb)
 on conflict (key) do nothing;   -- familiens egne valg i appen overskrives ikke
-insert into public.familie_indstilling (key, value) values ('maal', '{"pr_maaned": 5050, "snit": 5558, "spar": 500}'::jsonb) on conflict (key) do nothing;
 do $$ begin
   if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'familie_indstilling')
   then alter publication supabase_realtime add table public.familie_indstilling; end if;

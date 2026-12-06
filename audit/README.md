@@ -1,10 +1,10 @@
 # Audit-pakke for Indkøb
 
-Alt, en uafhængig gennemgang skal bruge for at vurdere familiens indkøbsapp uden adgang til de rigtige data. Pakken indeholder ingen navne, e-mails, kvitteringer eller priser fra familien.
+Alt, en uafhængig gennemgang skal bruge for at vurdere familiens indkøbsapp uden adgang til de rigtige data. Pakken indeholder ingen navne, e-mails, kvitteringer eller priser fra familien. Det tjekker `tests/ingen-familiedata.mjs`.
 
 ## Hvad appen er
 
-En web-app (PWA) for en familie på fire i Kastrup: to voksne og to børn på 11 og 6 år. Den har en fælles indkøbsliste på dansk og albansk. Hver morgen henter den tilbud fra 7 kæder og Lidls faste priser, og den lærer familiens købsrytme fra Lidl Plus-kvitteringer.
+En web-app (PWA) til en husstand, med en fælles indkøbsliste på dansk og albansk. Hver morgen henter den tilbud fra 7 kæder og Lidls faste priser, og den lærer husstandens købsrytme fra Lidl Plus-kvitteringer.
 
 - App: `index.html` (én fil), `sw.js`, `manifest.webmanifest`. Hostes på GitHub Pages.
 - Database: Supabase (Postgres med række-sikkerhed, login, pg_cron, Edge Function `push`).
@@ -26,7 +26,7 @@ Designprincipper:
 
 Faste regler, som al matchning skal overholde:
 - Intet svinekød. Pålæg og pølser kun af kylling, kalkun eller fisk. Slik kun uden svinegelatine.
-- Oksekød købes kun hos Al-Rafiden Slagteri, så det må aldrig foreslås fra andre kæder.
+- Oksekød købes kun hos en bestemt slagter, så det må aldrig foreslås fra kæderne.
 - Kaffe er kun Merrild Rød.
 - Laktosefri og økologiske valg bevares.
 
@@ -66,6 +66,7 @@ node audit/tests/demo.test.js
 | `tests/koe-og-tilbud.test.js` | Køen (rækkefølge, afviste ændringer, genforsøg ved netfejl), maks og valgte tilbud. Bruger `tests/mock-supabase.js`. |
 | `tests/afhaengige-aendringer.test.js` | En afvist oprettelse stopper afkrydsning af samme vare; et valgt tilbud vinder over et eksisterende i samme butik. |
 | `tests/push-retry.test.ts` | Push: hemmelighed, genforsøg pr. telefon, at en læsefejl ikke sletter genforsøg, og "Kan du handle nu?" (Deno). |
+| `tests/ingen-familiedata.mjs` | Fejler, hvis en fil i repoet indeholder oplysninger om husstanden: ord fra `FAMILIE_ORD` (listen står aldrig i repoet), e-mails, CPR- og telefonnumre, gadeadresser eller andre nøgler end anon. Kører også i GitHub Actions ved hvert push. |
 | `tests/sql/` | SQL-funktionerne testet i PGlite med opfundne data (familieregler, Lidl-søgning, prisalarm, automatik, "Kan du handle nu?"). |
 | `CODEX_PROMPT.md` | Færdig opgavetekst til en gennemgang. |
 

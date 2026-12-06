@@ -26,7 +26,6 @@ do $$ begin
 end $$;
 
 -- navnet, beskeden viser (family.name, ellers e-mailens første del)
-update public.family set name = 'Valentina' where name is null and email ilike 'valentina%';
 create or replace function public.family_name(mail text) returns text
 language sql stable security definer set search_path = public as $$
   select coalesce((select name from family where lower(email) = lower(mail)),

@@ -55,7 +55,7 @@ $$;
 revoke all on function public.drift_tjek() from public, anon, authenticated;
 
 -- ugens samlede tjek til søndagens e-mail (ugens analyse): tekst, eller null når alt kører.
--- Ingen besked på telefonen (Besnik, 14/10): alt samles i én e-mail i weekenden.
+-- Ingen besked på telefonen (beslutning 14/10): alt samles i én e-mail i weekenden.
 create or replace function public.drift_uge() returns text
 language sql stable security invoker set search_path = public as $$
   select nullif(concat_ws(E'\n',
@@ -68,5 +68,5 @@ language sql stable security invoker set search_path = public as $$
 $$;
 revoke all on function public.drift_uge() from public, anon, authenticated;
 
--- ingen morgenbesked på telefonen længere (Besnik, 14/10)
+-- ingen morgenbesked på telefonen længere (beslutning 14/10)
 select cron.unschedule('indkob-drift') where exists (select 1 from cron.job where jobname = 'indkob-drift');

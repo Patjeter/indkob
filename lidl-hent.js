@@ -7,7 +7,7 @@
       hvor de vises og først gemmes, når man trykker "Gem".
    Intet login, ingen adgangskode og ingen nøgle er involveret: lidl.dk bruger den
    eksisterende indlogning i browseren, og appen gemmer med familiens egen indlogning.
-   Brug: indsæt hele filen og kald  indkobHentLidl("besnik")  eller  indkobHentLidl("valentina"). */
+   Brug: indsæt hele filen og kald  indkobHentLidl("<kontonavn>"). */
 async function indkobHentLidl(ejer, dage = 21, app = "https://patjeter.github.io/indkob/") {
   if (location.hostname !== "www.lidl.dk") throw new Error("Kør scriptet på www.lidl.dk");
   const since = Date.now() - dage * 864e5, tickets = [];

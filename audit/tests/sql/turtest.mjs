@@ -47,7 +47,8 @@ const lf=await q("select * from lager_forslag()"); ok(lf.length===1&&lf[0].key==
 const rf=await q("select * from ret_forslag()"); ok(rf.length===1&&rf[0].navn==='Salat med mælk'&&rf[0].paa_tilbud===2,"ret: "+JSON.stringify(rf));
 b=(await q("select public.tur_besked() b"))[0].b; ok(b&&/^Lagerpris: Merrild Rød 400 g 39,00 kr\. i Lidl \(−34 %\)/.test(b.body)&&/Ret: Salat med mælk/.test(b.body),"besked uden tur, med lager og ret: "+(b&&b.body));
 await q("insert into kvit values ('m1', now(), 1200, null)");
-const ms=(await q("select public.maal_status() m"))[0].m; ok(ms.maal==5050&&ms.brugt>=1200,"mål: "+JSON.stringify(ms));
+await q(`insert into familie_indstilling(key,value) values ('maal','{"pr_maaned":4000}') on conflict (key) do update set value=excluded.value`);
+const ms=(await q("select public.maal_status() m"))[0].m; ok(ms.maal==4000&&ms.brugt>=1200,"mål: "+JSON.stringify(ms));
 const fk=await q("select * from forbrug_kat"); ok(fk.length>0,"forbrug_kat: "+fk.length);
 
 // v82: nødlager-tilbud i turbeskeden – også alene, og hvert tilbud kun én gang

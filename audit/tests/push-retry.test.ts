@@ -3,7 +3,7 @@ import { handle } from "../../supabase/functions/push/index.ts";
 const ok=(c:boolean,m:string)=>{console.log((c?"OK  ":"FEJL")+" "+m); if(!c) Deno.exitCode=1};
 // lille falsk database
 // deno-lint-ignore no-explicit-any
-const db:any={cron_secret:[{id:1,secret:"s"}],push_retry:[],push_subs:[{endpoint:"A",p256dh:"x",auth:"y",dev:"dA",lang:"da",email:"w@x"},{endpoint:"B",p256dh:"x",auth:"y",dev:"dB",lang:"da",email:"w@x"}],family:[{email:"b@x",name:"Besnik"},{email:"w@x",name:"V"}]};
+const db:any={cron_secret:[{id:1,secret:"s"}],push_retry:[],push_subs:[{endpoint:"A",p256dh:"x",auth:"y",dev:"dA",lang:"da",email:"w@x"},{endpoint:"B",p256dh:"x",auth:"y",dev:"dB",lang:"da",email:"w@x"}],family:[{email:"b@x",name:"Bo"},{email:"w@x",name:"V"}]};
 let nid=1;
 // deno-lint-ignore no-explicit-any
 const sb:any={rpc:async(n:string)=>({data:n==="push_claim"?claimed.splice(0):[],error:null}),
@@ -41,17 +41,17 @@ ok(r.retried===1&&db.push_retry.length===0,"næste kørsel leverer det");
 // "Kan du handle nu?": spørgsmål til alle andre, svar til den der spurgte
 db.push_subs.push({endpoint:"S",p256dh:"x",auth:"y",dev:"dS",lang:"sq",email:"v@x"},{endpoint:"E",p256dh:"x",auth:"y",dev:"dE",lang:"da",email:"e@x"}); got.length=0;
 const pays:any[]=[]; const deliver2=(s:any,p:any)=>{got.push(s.endpoint); pays.push(p); return Promise.resolve()};
-db.handle_req=[{id:"h1",asked_by:"v@x",asked_name:"Valentina",n:12,taken_name:null,answers:[]}];
+db.handle_req=[{id:"h1",asked_by:"v@x",asked_name:"Anna",n:12,taken_name:null,answers:[]}];
 const hreq=(b:any)=>new Request("http://x",{method:"POST",headers:{"x-cron-secret":"s"},body:JSON.stringify(b)});
 let rh=await (await handle(hreq({handle:"h1"}),sb,deliver2)).json();
-ok(rh.handle===true&&got.sort().join()==="A,B,E","spørgsmål til alle andre end Valentina: "+got.join());
-ok(pays[0].title==="Valentina spørger: kan du handle nu?"&&/12 varer/.test(pays[0].body)&&pays[0].actions.length===2&&/\?svar=h1$/.test(pays[0].url),"tekst og knapper: "+pays[0].title);
-got.length=0; pays.length=0; db.handle_req[0].answers=[{email:"w@x",name:"Besnik",svar:"nej"}];
+ok(rh.handle===true&&got.sort().join()==="A,B,E","spørgsmål til alle andre end Anna: "+got.join());
+ok(pays[0].title==="Anna spørger: kan du handle nu?"&&/12 varer/.test(pays[0].body)&&pays[0].actions.length===2&&/\?svar=h1$/.test(pays[0].url),"tekst og knapper: "+pays[0].title);
+got.length=0; pays.length=0; db.handle_req[0].answers=[{email:"w@x",name:"Bo",svar:"nej"}];
 await handle(hreq({handle_svar:"h1",email:"w@x",svar:"nej"}),sb,deliver2);
-ok(got.join()==="S"&&pays[0].title==="Besnik nuk mund të blejë tani","nej går kun til Valentina (på albansk): "+pays.map(p=>p.title).join());
-got.length=0; pays.length=0; db.handle_req[0].answers.push({email:"e@x",name:"Enis",svar:"ja"});
+ok(got.join()==="S"&&pays[0].title==="Bo nuk mund të blejë tani","nej går kun til Anna (på albansk): "+pays.map(p=>p.title).join());
+got.length=0; pays.length=0; db.handle_req[0].answers.push({email:"e@x",name:"Carl",svar:"ja"});
 await handle(hreq({handle_svar:"h1",email:"e@x",svar:"ja"}),sb,deliver2);
-ok(got.sort().join()==="A,B,S"&&pays.some(p=>p.title==="Enis i merr blerjet")&&pays.some(p=>p.title==="Enis tager indkøbet"),"ja går til alle andre: "+got.join());
+ok(got.sort().join()==="A,B,S"&&pays.some(p=>p.title==="Carl i merr blerjet")&&pays.some(p=>p.title==="Carl tager indkøbet"),"ja går til alle andre: "+got.join());
 ok(pays.every(p=>p.tag==="handle-h1"),"samme tag erstatter spørgsmålet");
 
 // "Værd at handle i dag": kun telefoner med tur=true

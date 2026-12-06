@@ -15,7 +15,7 @@ create table if not exists public.kvit (
   kaede        text not null default 'Lidl',
   total        numeric,
   parsed_total numeric,
-  ejer         text,                              -- hvis konto: besnik / valentina
+  ejer         text,                              -- hvis konto: kontonavnet, fx 'anna'
   kilde        text not null default 'lidl.dk',
   indlaest     timestamptz not null default now(),
   indlaest_af  text default (auth.jwt()->>'email')

@@ -7,9 +7,8 @@ alter table public.items add column if not exists added_dev text;
 alter table public.items add column if not exists notified boolean not null default true;   -- eksisterende varer: allerede "sendt"
 alter table public.items alter column notified set default false;                            -- nye varer: venter på besked
 
--- 2) navn der vises i beskeden ("Besnik tilføjede 3 varer")
+-- 2) navn der vises i beskeden ("Anna tilføjede 3 varer")
 alter table public.family add column if not exists name text;
-update public.family set name = 'Besnik' where name is null and email ilike 'besnik%';
 
 -- 3) telefoner der vil have besked
 create table if not exists public.push_subs (

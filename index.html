@@ -504,7 +504,7 @@ body.searching #pane-list>*:not(#addCard):not(.panehead){display:none!important}
 <script src="kvit-parse.js?v=51"></script>
 <script>
 "use strict";
-const VERSION="v82";
+const VERSION="v83";
 /* =========================================================
    GRUNDLAG
    ========================================================= */
@@ -1511,7 +1511,7 @@ function goalBar(sum,G,proj,day,dim){
   const msg=sum>G?`${kr(Math.round(sum-G))} over målet.`:proj&&day<dim?(proj>G?`${kr(Math.round(left))} tilbage – med samme tempo ender måneden ca. ${kr(Math.round((proj-G)/50)*50)} over målet.`:`${kr(Math.round(left))} tilbage – med samme tempo holder I målet.`):`${kr(Math.round(left))} tilbage af målet.`;
   w.append(head,track,el("div","gm",msg)); return w;
 }
-/* Nødlager (nodlager.sql): beredskabslager til familien på fire (2 voksne, børn på 11 og 6).
+/* Nødlager (nodlager.sql): beredskabslager til husstanden.
    w = mængde pr. uge (ganges med målet: 1 eller 2 uger) · f = fast antal · buy = det, der kan lægges på indkøbslisten (antal pr. uge/fast).
    Kilder: Beredskabsstyrelsen (3 døgn, 3 l vand), MSB Sverige (1 uge, 3–5 l), DSB/Oslo kommune (1 uge, 20 l pr. person),
    BLE/BBK Tyskland (10 dage, 2.200 kcal), Røde Kors USA (2 uger hjemme). Maden giver ca. 8.000 kcal om dagen for jer fire. */
@@ -1533,7 +1533,7 @@ const NOD=[
   {k:"groent",c:"mad",da:"Grøntsager på dåse (majs, ærter, gulerødder)",sq:"Perime në kanaçe (misër, bizele, karota)",w:6,u:"dåser",buy:[{t:"Majs på dåse",n:6,p:{cat:"ko",sq:"Misër në kanaçe"}}]},
   {k:"frugt",c:"mad",da:"Tørret frugt og frugt på dåse",sq:"Fruta të thata dhe komposto",w:1.5,u:"kg",buy:[{t:"Rosiner",n:3,s:"500 g"}],tip:"Vitaminer og noget sødt til børnene."},
   {k:"noedder",c:"mad",da:"Nødder og peanutbutter",sq:"Arra dhe gjalpë kikiriku",w:1,u:"kg",buy:[{t:"Peanutbutter",n:2,s:"500 g"}],tip:"Mange kalorier på lidt plads."},
-  {k:"maelk",c:"mad",da:"Holdbar mælk – en tredjedel laktosefri",sq:"Qumësht afatgjatë – një e treta pa laktozë",w:6,u:"l",buy:[{t:"Holdbar mælk",n:4,s:"1 l",p:{cat:"ko",sq:"Qumësht afatgjatë"}},{t:"Laktosefri holdbar mælk",id:"maelk-lf",n:2,s:"1 l",p:{cat:"ko",sq:"Qumësht afatgjatë pa laktozë"}}],tip:"UHT-mælk holder et halvt år uden køl. Den laktosefri er til Besnik."},
+  {k:"maelk",c:"mad",da:"Holdbar mælk – en tredjedel laktosefri",sq:"Qumësht afatgjatë – një e treta pa laktozë",w:6,u:"l",buy:[{t:"Holdbar mælk",n:4,s:"1 l",p:{cat:"ko",sq:"Qumësht afatgjatë"}},{t:"Laktosefri holdbar mælk",id:"maelk-lf",n:2,s:"1 l",p:{cat:"ko",sq:"Qumësht afatgjatë pa laktozë"}}],tip:"UHT-mælk holder et halvt år uden køl."},
   {k:"olie",c:"mad",da:"Olie",sq:"Vaj",w:0.5,u:"l",buy:[{t:"Rapsolie",n:1,s:"1 l"}]},
   {k:"soedt",c:"mad",da:"Honning, syltetøj og chokolade",sq:"Mjaltë, reçel dhe çokollatë",w:1,u:"kg",buy:[{t:"Syltetøj",n:2,s:"glas",p:{cat:"ko",sq:"Reçel"}}],tip:"Energi og godt humør. Slik kun uden svinegelatine."},
   {k:"supper",c:"mad",da:"Supper og færdigretter på dåse eller pose",sq:"Supa dhe gatime të gatshme",w:6,u:"stk",buy:[{t:"Suppe på dåse",n:6,p:{cat:"ko",sq:"Supë në kanaçe"}}],tip:"Kun uden svin – tjek varedeklarationen."},

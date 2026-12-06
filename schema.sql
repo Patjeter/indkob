@@ -86,9 +86,9 @@ grant select, insert, update, delete on public.dishes to authenticated;
 create policy "kun familien" on public.dishes for all to authenticated using (public.is_family()) with check (public.is_family());
 alter publication supabase_realtime add table public.dishes;
 
--- v31: Al-Rafiden Slagteri, kg-mængder og udskæring
+-- v31: slagteren, kg-mængder og udskæring
 alter table public.bought alter column qty type numeric using qty::numeric;
--- katalog: store="Al-Rafiden Slagteri", unit="kg", step=0.5, forms=[...] for oksekød/hakket oksekød/gullasch
+-- katalog: store=<slagterens navn>, unit="kg", step=0.5, forms=[...] for oksekød/hakket oksekød/gullasch
 
 -- v37: tilbud tilføjes kun via denne funktion (bruges af den faste opgave; kun ejer/administrator)
 create or replace function public.add_offers(p jsonb) returns integer

@@ -1,0 +1,18 @@
+# Fejler, hvis et push indeholder oplysninger om husstanden (se audit/tests/ingen-familiedata.mjs).
+# Ordlisten ligger kun som hemmeligheden FAMILIE_ORD (Settings → Secrets and variables → Actions).
+# Uden hemmeligheden køres kun de generelle tjek (e-mails, CPR, telefon, adresser, nøgler).
+name: Ingen familiedata
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tjek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tjek filer og seneste commit-besked
+        run: node audit/tests/ingen-familiedata.mjs
+        env:
+          FAMILIE_ORD: ${{ secrets.FAMILIE_ORD }}
